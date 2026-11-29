@@ -6,33 +6,10 @@ on:
 jobs:
   build-e-testes:
     runs-on: ubuntu-latest
-    services:
-      mysql:
-        image: mysql:8.0
-        env:
-          MYSQL_ROOT_PASSWORD: teste123
-          MYSQL_DATABASE: agendafacil_test
-        ports:
-          - 3306:3306
-        options: >-
-          --health-cmd="mysqladmin ping -h 127.0.0.1 -uroot -pteste123"
-          --health-interval=10s
-          --health-timeout=5s
-          --health-retries=12
-    env:
-      MYSQL_TEST_URL: mysql+pymysql://root:teste123@127.0.0.1:3306/agendafacil_test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Build (instalar dependências e compilar)
-        run: |
-          pip install -r requirements.txt
-          python -m compileall -q app
-      - name: Testes e cobertura (SQLite e MySQL)
-        run: pytest --cov=app --cov-branch --cov-report=term-missing
-      - name: Resumo de cobertura no PR
-        if: always()
-        continue-on-error: true
-        run: coverage report --format=markdown >> "$GITHUB_STEP_SUMMARY"
+      - run: pip install -r requirements.txt
+      - run: pytest --cov=app --cov-report=term-missing

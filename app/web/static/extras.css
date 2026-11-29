@@ -1,0 +1,27 @@
+[hidden]{display:none!important}
+.calendario{margin-bottom:20px;border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}
+.cal-topo{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.cal-topo strong{flex:1;text-align:center;text-transform:capitalize;font-size:1.05rem}
+.cal-topo button{padding:5px 12px}
+.cal-grade{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal-sem{text-align:center;font-size:.72rem;font-weight:800;letter-spacing:.06em;color:var(--ink2)}
+.cal-dia{min-height:78px;padding:5px;border:1px solid var(--line);border-radius:9px;background:#fbfdfc;cursor:pointer;overflow:hidden;transition:border-color .15s,background .15s}
+.cal-dia:hover{border-color:var(--brand);background:#f1f9f7}
+.cal-dia b{font-size:.82rem;color:var(--ink2)}
+.cal-dia.hoje{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.cal-dia.hoje b{color:#8a5a00}
+.cal-dia em{font-size:.7rem;font-style:normal;color:var(--ink2)}
+.chip{display:block;margin-top:3px;padding:2px 5px;border-radius:6px;font-size:.68rem;font-style:normal;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.chip.confirmada{background:var(--okbg);color:var(--ok)}.chip.pendente{background:var(--warnbg);color:var(--warn)}
+.icones{display:flex;gap:6px;flex:none}
+button.mini{padding:6px 8px}
+button.mini.armado{background:var(--bad);color:#fff;border-color:var(--bad)}
+#b-canc-ed{margin-top:-4px}
+.sair{margin-left:12px;padding:6px 12px;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.4)}
+.sair:hover{background:rgba(255,255,255,.22);box-shadow:none}
+#login{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:linear-gradient(115deg,rgba(10,51,47,.96),rgba(13,110,99,.94));backdrop-filter:blur(6px)}
+#login form{width:min(400px,100%);margin:0;padding:28px;background:#fff;border-radius:18px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+#login h2{margin:0}
+#lg-erro{margin:0;min-height:1.3em;color:var(--bad);font-weight:700;font-size:.9rem}
+#lg-dica{margin:0;color:var(--ink2);font-size:.78rem}
+@media(max-width:940px){.cal-dia{min-height:54px}.chip{font-size:0;padding:3px;height:8px;border-radius:99px}}

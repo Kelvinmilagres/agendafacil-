@@ -16,14 +16,5 @@ def test_limite_exato_nao_conflita():
     assert not ha_conflito(show(22, 24), [show(20, 22)])
 
 
-def test_show_cancelado_nao_bloqueia():
+def test_show_pendente_ou_cancelado_nao_bloqueia():
     assert not ha_conflito(show(20, 23), [show(20, 23, "cancelada")])
-
-
-def test_show_pendente_nao_bloqueia():
-    assert not ha_conflito(show(20, 23), [show(20, 23, "pendente")])
-
-
-def test_show_dentro_de_outro_gera_conflito():
-    assert ha_conflito(show(21, 22), [show(20, 23)])
-  

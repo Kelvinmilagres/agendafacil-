@@ -18,17 +18,17 @@ def D(x: str) -> Decimal:
 # ---------- políticas ----------
 def test_sinal_por_tipo_de_evento():
     assert PoliticaCasamento().sinal_exigido(D("5000")) == D("2500.00")
-    assert PoliticaFormatura().sinal_exigido(D("5000")) == D("1500.00")
+    assert PoliticaFormatura().sinal_exigido(D("5000")) == D("2000.00")
     assert PoliticaOutro().sinal_exigido(D("5000")) == D("2000.00")
 
 
 def test_sinal_arredonda_meio_centavo_para_cima():
-    assert PoliticaFormatura().sinal_exigido(D("100.05")) == D("30.02")  # 30,015 -> 30,02
+    assert PoliticaFormatura().sinal_exigido(D("100.05")) == D("40.02")  # 40,020 -> 40,02
 
 
 @pytest.mark.parametrize("politica,esperado", [
     (PoliticaCasamento(), date(2027, 2, 18)),   # 30 dias antes
-    (PoliticaFormatura(), date(2027, 3, 5)),    # 15 dias antes
+    (PoliticaFormatura(), date(2027, 2, 27)),   # 21 dias antes
     (PoliticaOutro(), date(2027, 3, 13)),       # 7 dias antes
 ])
 def test_prazo_de_confirmacao(politica, esperado):

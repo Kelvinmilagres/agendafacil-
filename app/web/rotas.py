@@ -27,6 +27,15 @@ def _dinheiro(v) -> Decimal:
     except InvalidOperation:
         raise ValueError("valor inválido") from None
 
+def _criar_apresentacao(d: dict) -> Apresentacao:
+    return Apresentacao(
+        d["local"],
+        datetime.fromisoformat(d["inicio"]),
+        datetime.fromisoformat(d["fim"]),
+        float(d["cache"]),
+        d.get("situacao", "pendente")
+    )
+
 
 def _apresentacao_json(a: Apresentacao) -> dict:
     return {"id": a.id, "local": a.local, "inicio": a.inicio.isoformat(),
@@ -74,9 +83,7 @@ def criar_blueprint(agenda: ServicoAgenda, contratos: ServicoContratos,
     def cadastrar():
         try:
             d = _corpo()
-            a = Apresentacao(d["local"], datetime.fromisoformat(d["inicio"]),
-                             datetime.fromisoformat(d["fim"]), float(d["cache"]),
-                             d.get("situacao", "pendente"))
+            a = _criar_apresentacao(d)
         except (KeyError, ValueError, TypeError):
             return jsonify(erro="Requisição inválida."), 400
         salvo = agenda.cadastrar(a)
@@ -86,8 +93,7 @@ def criar_blueprint(agenda: ServicoAgenda, contratos: ServicoContratos,
     def editar(id: int):
         try:
             d = _corpo()
-            nova = Apresentacao(d["local"], datetime.fromisoformat(d["inicio"]),
-                                datetime.fromisoformat(d["fim"]), float(d["cache"]), d.get("situacao", "pendente"))
+            nova = _criar_apresentacao(d)
         except (KeyError, ValueError, TypeError):
             return jsonify(erro="Requisição inválida."), 400
         return jsonify(_apresentacao_json(agenda.atualizar(id, nova)))

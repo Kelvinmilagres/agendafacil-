@@ -46,8 +46,8 @@ class PoliticaCasamento(_PoliticaPercentual):
 
 
 class PoliticaFormatura(_PoliticaPercentual):
-    percentual_sinal = Decimal("0.30")
-    dias_prazo_confirmacao = 15
+    percentual_sinal = Decimal("0.40")
+    dias_prazo_confirmacao = 21
     dias_cancelamento_sem_retencao = 15
 
 
@@ -71,3 +71,4 @@ def politica_para(tipo_evento: str) -> PoliticaContratacao:
         return POLITICAS[tipo_evento]
     except KeyError:
         raise ValueError(f"Tipo de evento desconhecido: {tipo_evento}") from None
+

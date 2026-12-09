@@ -32,7 +32,6 @@ Depois de iniciar, acesse http://127.0.0.1:5000 no navegador.
 - Git, para clonar o repositório.
 - Navegador web atualizado.
 - Computador capaz de executar Python 3.12 e instalar as dependências do projeto.
-- Não foi definida uma configuração mínima específica de processador, memória ou armazenamento.
 
 ### Passo a passo
 
